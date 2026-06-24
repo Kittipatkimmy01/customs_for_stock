@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_account_payment_form_inherit" model="ir.ui.view">
+        <field name="name">account.payment.form.inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">draft,to_approve,approved,posted</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_post']" position="after">
+                <button name="action_submit_to" string="Submit" type="object" class="oe_highlight" invisible="payment_type == 'inbound' or state != 'draft'"/>
+                <button name="action_approved" string="Approve" type="object" class="oe_highlight" invisible="state != 'to_approve'" groups="!ctp_approval_payments.group_is_user_rd"/>
+                <button name="action_rejected" string="Reject" type="object" invisible="state != 'to_approve'"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_post']" position="attributes">
+                <attribute name="invisible">payment_type == 'outbound' or state in ('draft', 'cancel', 'to_approve', 'posted')</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_draft']" position="attributes">
+                <attribute name="invisible">payment_type == 'outbound'</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem name="Contacts"
+        id="contacts.menu_contacts"
+        sequence="20"
+        web_icon="contacts,static/description/icon.png"
+        groups="base.group_partner_manager,ctp_approval_payments.group_show_contract"/>
+</odoo>

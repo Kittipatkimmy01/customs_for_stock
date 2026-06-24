@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="mrp_production_form_view_inherit" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group[@name='group_extra_info']/field[@name='components_availability']" position="after">
+                <label for="compute_quantity" string="Scrape %"/>
+                <div class="o_row g-0 d-flex">
+                    <div>
+                        <field name="compute_quantity" class="oe_inline"/> %
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//sheet/notebook/page[@name='components']/field[@name='move_raw_ids']/tree/field[@name='quantity']" position="after">
+                <field name="compute_quantity" string="Scrape component (%)"/>
+            </xpath>
+            <xpath expr="//sheet/group/group/div[@class='o_row g-0 d-flex']/div[@class='o_row flex-grow-0']" position="attributes">
+                <attribute name="style">min-width:100px;</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
